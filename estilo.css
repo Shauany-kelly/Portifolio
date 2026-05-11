@@ -1,0 +1,319 @@
+/* Importando fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+/* Reset básico do site */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Rolagem suave entre seções */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+body {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+    background-color: #f895b8;
+    overflow-x: hidden;
+}
+
+main {
+    flex: 1;
+    width: 100%;
+    margin-left: 82px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    color: white;
+}
+
+#menu_lateral {
+    position: fixed;
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 82px;
+    height: 100vh;
+
+    background-color: #c43670;
+    border-radius: 0 18px 18px 0;
+
+    transition: all .5s;
+}
+
+#menu_content {
+    padding: 12px;
+}
+
+/* Área do usuário */
+#usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 24px;
+}
+
+#usuario_info {
+    display: flex;
+    flex-direction: column;
+}
+
+#usuario_info span {
+    color: aliceblue;
+    font-size: 15px;
+}
+
+#porquinho {
+    width: 50px;
+    height: 50px;
+
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    list-style: none;
+}
+
+.item {
+    padding: 14px;
+    border-radius: 8px;
+
+    transition: background-color .3s;
+}
+
+.item:hover {
+    background-color: #fdb9e5;
+}
+
+.item a {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: white;
+    text-decoration: none;
+}
+
+/* Cursor personalizado */
+.item,
+.item a,
+.descricao,
+#abrir_menu {
+    cursor: url('images/cursor.png'), auto;
+}
+
+.ender_pearl {
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+    display: block;
+}
+
+#abrir_menu {
+    position: absolute;
+    top: 30px;
+    right: -15px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #8d284b;
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+/* Animação da seta */
+#abrir_icone {
+    transition: transform .3s ease;
+}
+
+#menu_lateral.open_menu #abrir_icone {
+    transform: rotate(180deg);
+}
+
+.descricao {
+    width: 0;
+
+    height: 0;
+
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+
+    font-size: 14px;
+
+    transition: width .6s;
+}
+
+/* Menu aberto */
+#menu_lateral.open_menu {
+    min-width: 250px;
+}
+
+#menu_lateral.open_menu .descricao {
+    width: 150px;
+    height: auto;
+}
+
+#menu_lateral.open_menu .item a {
+    justify-content: flex-start;
+    gap: 14px;
+}
+
+.secao {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    color: white;
+}
+
+/* Centraliza o conteúdo interno */
+.miolo {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    text-align: left;
+    line-height: 1.6;
+}
+
+.miolo h1 {
+    margin-bottom: 20px;
+}
+
+.contatos p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contatos a {
+    color: white;
+    text-decoration: none;
+}
+
+.contatos a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cards_projetos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-top: 30px;
+}
+
+/* Card individual */
+.card {
+    width: 300px;
+
+    padding: 20px;
+
+    background-color: #c43670;
+    border-radius: 16px;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    transition: transform .3s ease;
+}
+
+/* Efeito ao passar o mouse */
+.card:hover {
+    transform: translateY(-8px);
+}
+
+/* Imagem do projeto */
+.card img {
+    width: 100%;
+
+    margin-bottom: 15px;
+
+    border-radius: 12px;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    color: white;
+}
+
+.card p {
+    margin-bottom: 20px;
+
+    font-size: 14px;
+    color: #ffeaf4;
+}
+
+/* Botão do card */
+.card a {
+    display: inline-block;
+
+    padding: 10px 16px;
+
+    background-color: #8d284b;
+    color: white;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: background-color .3s;
+}
+
+.card a:hover {
+    background-color: #f895b8;
+}
+
+/* Ajustes para celular */
+@media screen and (max-width: 768px) {
+
+    main {
+        margin-left: 82px;
+        padding: 15px;
+    }
+
+    .miolo {
+        text-align: center;
+    }
+
+}
